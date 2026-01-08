@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kimea Donelson | Portfolio</title>
+  <meta name="description" content="Kimea Donelson — Business Information Systems & Computer Science. Projects, skills, and contact." />
+
+  <!-- Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #0b0b0d;
+      --panel: rgba(255,255,255,0.06);
+      --panel2: rgba(255,255,255,0.04);
+      --border: rgba(255,255,255,0.10);
+      --text: #f3f3f5;
+      --muted: rgba(243,243,245,0.72);
+
+      /* Accent (Yellow/Gold) */
+      --accent: #f6c445;
+      --accent-soft: rgba(246,196,69,0.18);
+
+      --radius: 18px;
+      --max: 1100px;
+      --shadow: 0 18px 40px rgba(0,0,0,0.45);
+    }
+
+    *{ box-sizing:border-box; }
+    html{ scroll-behavior:smooth; }
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(900px 500px at 20% 0%, var(--accent-soft), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a{ color:inherit; text-decoration:none; }
+    img{ max-width:100%; display:block; }
+
+    .wrap{
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 22px;
+    }
+
+    .muted{ color: var(--muted); }
+
+    .card{
+      border: 1px solid var(--border);
+      background: var(--panel);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px;
+    }
+    .card.soft{ background: var(--panel2); }
+
+    .section{ padding: 44px 0; }
+    .section-title{
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom: 14px;
+    }
+    .section-title h2{
+      margin:0;
+      font-size: 22px;
+      letter-spacing: -0.02em;
+    }
+
+    .grid{ display:grid; gap: 14px; }
+    .two{ grid-template-columns: 1fr 1fr; }
+    .three{ grid-template-columns: repeat(3, minmax(0,1fr)); }
+
+    /* NAV */
+    .nav{
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(10px);
+      background: rgba(11,11,13,0.75);
+      border-bottom: 1px solid var(--border);
+    }
+    .navin{
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 14px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .logo{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+    .mark{
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 0 6px rgba(246,196,69,0.16);
+    }
+    .navlinks{
+      display:flex;
+      gap: 16px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+    .navlinks a{
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 14px;
+      padding: 8px 10px;
+      border-radius: 12px;
+    }
+    .navlinks a:hover{
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+    }
+
+    /* Buttons */
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.06);
+      font-weight: 900;
+      font-size: 14px;
+      cursor: pointer;
+      transition: transform .15s ease, background .15s ease, border-color .15s ease;
+      white-space: nowrap;
+    }
+    .btn:hover{
+      transform: translateY(-1px);
+      background: rgba(255,255,255,0.10);
+      border-color: rgba(255,255,255,0.18);
+    }
+    .btn.primary{
+      background: var(--accent);
+      color: #0b0b0d;
+      border-color: transparent;
+    }
+    .btn.primary:hover{ filter: brightness(1.03); }
+
+    /* HERO */
+    .hero{ padding: 56px 0 26px; }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .kicker{
+      display:inline-flex;
+      align-items:center;
+      gap: 10px;
+      color: var(--muted);
+      font-weight: 900;
+      font-size: 13px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.05);
+    }
+    .kicker b{ color: var(--text); }
+    .kdot{
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .headline{
+      font-size: 52px;
+      line-height: 1.05;
+      letter-spacing: -0.05em;
+      margin: 14px 0 10px;
+    }
+    .sub{
+      color: var(--muted);
+      max-width: 60ch;
+      margin: 10px 0 18px;
+    }
+    .actions{ display:flex; gap: 12px; flex-wrap:wrap; }
+
+    .mini{ display:grid; gap: 12px; }
+    .label{
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+    }
+    .big{
+      font-size: 18px;
+      font-weight: 900;
+      margin-top: 8px;
+    }
+    .accentline{
+      height: 2px;
+      width: 44px;
+      background: var(--accent);
+      border-radius: 999px;
+      margin: 10px 0 0;
+    }
+
+    /* SKILLS (Chips) */
+    .chips{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      margin-top:12px;
+    }
+    .chip{
+      font-size: 12px;
+      font-weight: 900;
+      color: rgba(243,243,245,0.85);
+      border: 1px solid var(--border);
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.05);
+    }
+    .chip.accent{
+      background: rgba(246,196,69,0.12);
+      border-color: rgba(246,196,69,0.35);
+      color: var(--text);
+    }
+
+    /* PROJECTS */
+    .proj h3{ margin:0 0 6px; font-size:18px; letter-spacing:-0.02em; }
+    .proj p{ margin:0; color: var(--muted); }
+    .proj ul{ margin: 10px 0 0; padding-left: 18px; }
+    .proj li{ margin: 6px 0; color: var(--muted); }
+    .proj-actions{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top: 12px;
+    }
+    .linkbtn{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.05);
+      font-weight: 900;
+      font-size:13px;
+    }
+    .linkbtn:hover{ background: rgba(255,255,255,0.09); }
+    .dot{
+      width:8px; height:8px;
+      border-radius:999px;
+      background: var(--accent);
+    }
+
+    /* EXPERIENCE */
+    .row{
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+      align-items:baseline;
+    }
+    .when{
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    footer{
+      padding: 26px 0 44px;
+      text-align:center;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 940px){
+      .navlinks{ display:none; }
+      .headline{ font-size: 38px; }
+      .hero-grid{ grid-template-columns: 1fr; }
+      .two, .three{ grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- NAVIGATION -->
+  <header class="nav">
+    <div class="navin">
+      <a class="logo" href="#top" aria-label="Home">
+        <span class="mark"></span>
+        <span>Kimea Donelson</span>
+      </a>
+
+      <nav class="navlinks" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#work">Work</a>
+        <a href="#experience">Education</a>
+        <a href="#contact">Contact</a>
+        <a class="btn" href="Tech Career Resume.pdf" target="_blank" rel="noopener">Resume</a>
+      </nav>
+
+      <a class="btn primary" href="#work">View Work</a>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-grid">
+
+        <!-- Left: Intro -->
+        <div class="card">
+          <div class="kicker">
+            <span class="kdot"></span>
+            <span><b>BISI / Computer Science</b> • Tennessee State University</span>
+          </div>
+
+          <h1 class="headline">Business + tech, built for real results.</h1>
+
+          <p class="sub">
+            Business Information Systems & Computer Science student (3.7 GPA) seeking an internship to apply
+            data, planning, and problem-solving skills using SQL, Excel, and Python.
+          </p>
+
+          <div class="actions">
+            <a class="btn primary" href="#contact">Contact</a>
+            <a class="btn" href="#work">View Work</a>
+            <a class="btn" href="Tech Career Resume.pdf" target="_blank" rel="noopener">Download Resume</a>
+            <a class="btn" href="https://www.linkedin.com/in/kimea-donelson-217664255" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+        </div>
+
+        <!-- Right: Quick facts -->
+        <div class="mini">
+          <div class="card soft">
+            <div class="label">Location</div>
+            <div class="big">Nashville, TN</div>
+            <div class="accentline"></div>
+            <p class="muted" style="margin:10px 0 0;">
+              <a href="mailto:kdonels333@gmail.com" style="text-decoration:underline;">kdonels333@gmail.com</a><br>
+              <a href="tel:6624042511" style="text-decoration:underline;">(662) 404-2511</a>
+            </p>
+          </div>
+
+          <div class="card soft">
+            <div class="label">Focus</div>
+            <div class="big">Systems • Data • Process Improvement</div>
+            <div class="accentline"></div>
+            <p class="muted" style="margin:10px 0 0;">
+              I build practical systems and dashboards that turn data into clear decisions.
+            </p>
+          </div>
+
+          <div class="card soft">
+            <div class="label">Seeking</div>
+            <div class="big">Tech-Driven Internship</div>
+            <div class="accentline"></div>
+            <p class="muted" style="margin:10px 0 0;">
+              Analytics, systems analysis, database work, and project coordination.
+            </p>
+          </div>
+
+          <div class="card soft">
+            <div class="label">Connect</div>
+            <div class="big">
+              <a href="https://www.linkedin.com/in/kimea-donelson-217664255" target="_blank" rel="noopener" style="text-decoration:underline;">
+                LinkedIn Profile
+              </a>
+            </div>
+            <div class="accentline"></div>
+            <p class="muted" style="margin:10px 0 0;">
+              Quick way to see my background and message me.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ABOUT + SKILLS -->
+    <section id="about" class="section">
+      <div class="section-title">
+        <h2>About</h2>
+        <span class="muted">Short + clear</span>
+      </div>
+
+      <div class="grid two">
+        <div class="card">
+          <p class="muted" style="margin:0;">
+            I’m a Business Information Systems & Computer Science student at Tennessee State University (expected 2026).
+            I enjoy turning business needs into clean, efficient solutions—especially when data and systems are involved.
+          </p>
+          <p class="muted" style="margin:12px 0 0;">
+            I’m comfortable with SQL, Excel, and Python, and I like working in teams to deliver practical results.
+          </p>
+        </div>
+
+        <div class="card" id="skills">
+          <div class="section-title" style="margin-bottom:0;">
+            <h2>Skills</h2>
+            <span class="muted">Coursework + projects</span>
+          </div>
+
+          <div class="chips">
+            <span class="chip accent">SQL</span>
+            <span class="chip accent">Excel</span>
+            <span class="chip accent">Python</span>
+            <span class="chip">Java</span>
+            <span class="chip">C++</span>
+            <span class="chip">VBA</span>
+            <span class="chip">Database Design</span>
+            <span class="chip">ER Diagrams</span>
+            <span class="chip">Systems Analysis</span>
+            <span class="chip">Project Management</span>
+            <span class="chip">Business Analytics</span>
+            <span class="chip">Web Design</span>
+          </div>
+
+          <p class="muted" style="margin:12px 0 0;">
+            Comfortable building data models, writing queries, and creating clean reports for decision-making.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORK / PROJECTS -->
+    <section id="work" class="section">
+      <div class="section-title">
+        <h2>Selected Work</h2>
+        <span class="muted">Academic projects</span>
+      </div>
+
+      <div class="grid three">
+        <article class="card proj">
+          <h3>Business Systems Analysis Project</h3>
+          <p>Redesigned an order fulfillment process for a fictional company (team project).</p>
+          <ul>
+            <li>Evaluated workflow bottlenecks and proposed improvements</li>
+            <li>Modeled timelines and calculated efficiency metrics in Excel</li>
+            <li>Automated repetitive tasks using VBA macros</li>
+          </ul>
+          <div class="chips">
+            <span class="chip accent">Excel</span>
+            <span class="chip">VBA</span>
+            <span class="chip">Process Design</span>
+          </div>
+          <div class="proj-actions">
+            <a class="linkbtn" href="Tech Career Resume.pdf" target="_blank" rel="noopener"><span class="dot"></span>View in Resume</a>
+          </div>
+        </article>
+
+        <article class="card proj">
+          <h3>Data Modeling & Database Design</h3>
+          <p>Designed a database for a fictional university registration system.</p>
+          <ul>
+            <li>Created ER diagrams and mapped table relationships</li>
+            <li>Wrote basic SQL queries for reporting and updates</li>
+            <li>Focused on accurate, organized data structure</li>
+          </ul>
+          <div class="chips">
+            <span class="chip accent">SQL</span>
+            <span class="chip">ER Diagrams</span>
+            <span class="chip">Database Design</span>
+          </div>
+          <div class="proj-actions">
+            <a class="linkbtn" href="Tech Career Resume.pdf" target="_blank" rel="noopener"><span class="dot"></span>View in Resume</a>
+          </div>
+        </article>
+
+        <article class="card proj">
+          <h3>Game Development (Godot)</h3>
+          <p>Built a simple 2D game with core mechanics and game-state logic.</p>
+          <ul>
+            <li>Implemented movement, scoring, and basic UI</li>
+            <li>Added win/lose conditions and gameplay loop</li>
+            <li>Applied OOP basics, functions, and conditionals</li>
+          </ul>
+          <div class="chips">
+            <span class="chip accent">Godot</span>
+            <span class="chip">Programming</span>
+            <span class="chip">Game Logic</span>
+          </div>
+          <div class="proj-actions">
+            <a class="linkbtn" href="Tech Career Resume.pdf" target="_blank" rel="noopener"><span class="dot"></span>View in Resume</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="experience" class="section">
+      <div class="section-title">
+        <h2>Education</h2>
+        <span class="muted">Tennessee State University</span>
+      </div>
+
+      <div class="grid" style="gap:12px;">
+        <article class="card">
+          <div class="row">
+            <div>
+              <strong>Tennessee State University</strong>
+              <div class="muted">Business Information Systems / Computer Science • Expected 2026</div>
+            </div>
+            <div class="when">Nashville, TN</div>
+          </div>
+
+          <ul>
+            <li>Relevant coursework: Project Management, Systems Analysis & Design, Business Analytics</li>
+            <li>Programming: Python, Java, C++ • Database Management • Network Programming</li>
+            <li>Marketing • Web Design</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section">
+      <div class="section-title">
+        <h2>Contact</h2>
+        <span class="muted">Simple + direct</span>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0 0 8px;">Let’s connect</h3>
+        <p class="muted" style="margin:0 0 14px;">
+          Email is best. I’m seeking an internship in a tech-driven business environment.
+        </p>
+
+        <div class="grid" style="gap:10px; max-width: 420px;">
+          <a class="btn primary" href="mailto:kdonels333@gmail.com">Email Me</a>
+          <a class="btn" href="tel:6624042511">Call: (662) 404-2511</a>
+          <a class="btn" href="https://www.linkedin.com/in/kimea-donelson-217664255" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="Tech Career Resume.pdf" target="_blank" rel="noopener">Resume</a>
+        </div>
+
+        <p class="muted" style="margin:14px 0 0;">
+          <strong>Email:</strong>
+          <a href="mailto:kdonels333@gmail.com" style="text-decoration:underline;">kdonels333@gmail.com</a>
+        </p>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="year"></span> Kimea Donelson. All rights reserved.
+    </footer>
+
+  </main>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
